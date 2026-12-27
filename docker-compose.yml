@@ -10,5 +10,6 @@ services:
       - ./content/blog:/app/content/blog
     environment:
       - NODE_ENV=production
-      - ADMIN_TOKEN=${ADMIN_TOKEN:-quokaai-admin-2026}
+      # No default: compose refuses to start until ADMIN_TOKEN is set in your shell or in .env
+      - ADMIN_TOKEN=${ADMIN_TOKEN:?Set ADMIN_TOKEN to a long random value}
     restart: unless-stopped

@@ -34,3 +34,23 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Contact submissions
+
+The contact form posts to `/api/contact`, which keeps messages in `data/submissions.json`.
+
+To read them, set `ADMIN_TOKEN` to a long random value in the server's environment and send it
+as a bearer token:
+
+```
+curl -H "Authorization: Bearer $ADMIN_TOKEN" https://your-site/api/contact
+```
+
+- With no `ADMIN_TOKEN` set, nobody can read submissions.
+- `docker compose up` refuses to start until `ADMIN_TOKEN` is set (in your shell or in `.env`,
+  which git ignores).
+- The token is never taken from the URL.
+- Each address may send 5 messages in 10 minutes; a message may be at most 10 kB; fields are
+  checked for type and length.
+
+`npm test` runs the tests of these rules.
